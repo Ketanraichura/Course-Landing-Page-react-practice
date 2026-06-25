@@ -1,0 +1,143 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #7c3aed;         /* Electric Violet */
+  --color-primary-hover: #6d28d9;   /* Deep Violet */
+  --color-primary-tint: #f5f3ff;    /* Lavender Tint */
+  --color-primary-dark: #4c1d95;    /* Deepest Purple */
+
+  --color-slate-50: #faf9f6;        /* Alabaster Warm Off-White */
+  --color-slate-100: #f4f3e8;       /* Accent Warm Off-White */
+  --color-slate-200: #e4e4d9;       /* Border Off-White */
+  --color-slate-450: #8b8a99;       /* Intermediate slate grey */
+  --color-slate-500: #71717a;       /* Zinc 500 */
+  --color-slate-600: #52525b;       /* Zinc 600 */
+  --color-slate-700: #3f3f46;       /* Zinc 700 */
+  --color-slate-800: #1a1924;       /* Card Dark (Violet Charcoal) */
+  --color-slate-900: #0a0910;       /* Cinematic Charcoal Black */
+  --color-slate-950: #040307;       /* Bottom Footer Black */
+
+  --color-success: #10b981;
+  --color-success-bg: #d1fae5;
+  --color-warning: #fbbf24;         /* Amber 400 */
+  
+  --font-display: "Outfit", sans-serif;
+  --font-sans: "Inter", sans-serif;
+  
+  --animate-subtle-glow: subtleGlow 4s infinite ease-in-out;
+  --animate-infinite-scroll: infiniteScroll 40s linear infinite;
+}
+
+@keyframes subtleGlow {
+  0% { box-shadow: 0 0 15px rgba(124, 58, 237, 0.1); }
+  50% { box-shadow: 0 0 25px rgba(124, 58, 237, 0.25); }
+  100% { box-shadow: 0 0 15px rgba(124, 58, 237, 0.1); }
+}
+
+@keyframes infiniteScroll {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+  }
+  
+  body {
+    background-color: var(--color-slate-50);
+    color: var(--color-slate-700);
+  }
+}
+
+:root {
+  --blur-glass: blur(16px);
+}
+
+/* Custom Scrollbar for sleek aesthetic */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+::-webkit-scrollbar-track {
+  background: var(--color-slate-900);
+}
+::-webkit-scrollbar-thumb {
+  background: var(--color-slate-700);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--color-primary);
+}
+
+/* Typography styles matching specification */
+.font-h1 {
+  font-family: var(--font-display);
+  font-size: 2.5rem;
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+}
+@media (min-width: 768px) {
+  .font-h1 {
+    font-size: 4rem;
+  }
+}
+
+.font-h2 {
+  font-family: var(--font-display);
+  font-size: 2rem;
+  line-height: 1.2;
+  font-weight: 700;
+  letter-spacing: -0.02em;
+}
+@media (min-width: 768px) {
+  .font-h2 {
+    font-size: 3rem;
+  }
+}
+
+.font-h3 {
+  font-family: var(--font-display);
+  font-size: 1.35rem;
+  line-height: 1.30;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+@media (min-width: 768px) {
+  .font-h3 {
+    font-size: 1.65rem;
+  }
+}
+
+.font-body-lg {
+  font-size: 1.125rem;
+  line-height: 1.65;
+  font-weight: 400;
+}
+@media (min-width: 768px) {
+  .font-body-lg {
+    font-size: 1.35rem;
+  }
+}
+
+.font-body {
+  font-size: 1rem;
+  line-height: 1.55;
+  font-weight: 400;
+}
+
+.font-meta {
+  font-size: 0.875rem;
+  line-height: 1.40;
+  font-weight: 500;
+  letter-spacing: 0.03em;
+}
+
+.font-cta {
+  font-size: 1rem;
+  line-height: 1;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+}
